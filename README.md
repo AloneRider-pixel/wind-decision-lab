@@ -2,7 +2,7 @@
 
 A React and Python research pilot for the Gridbricks Full Stack SWE challenge. It shows the wind forecasts available at a selected January 2026 decision time and compares them with retrospective Elexon wind actuals.
 
-**Status:** live app deployed and anonymously verified at https://q7m9v2k4.vercel.app . Public implementation is merged to main in https://github.com/AloneRider-pixel/q7m9v2k4 (PR #1). Sixteen analysis/HTTP tests pass, verified in CI inside the built container. Production app/API, CSV and responsive views were checked without login. No completed video or assessment submission is claimed. The Dockerfile builds and the container runs, verified by the container-verify GitHub Actions workflow: endpoint checks plus all sixteen tests inside the container image (run: https://github.com/AloneRider-pixel/q7m9v2k4/actions/runs/40742031820 ).
+**Status:** live app deployed and anonymously verified at https://q7m9v2k4.vercel.app . The implementation is merged to main in this repository, https://github.com/AloneRider-pixel/wind-decision-lab (PR #1, merged 27 October 2026; the repository was previously named q7m9v2k4 and GitHub redirects the old URL). Sixteen analysis/HTTP tests pass, verified in CI inside the built container. Production app/API, CSV and responsive views were checked without login. No completed video or assessment submission is claimed. The Dockerfile builds and the container runs, verified by the container-verify GitHub Actions workflow: endpoint checks plus all sixteen tests inside the container image (run: https://github.com/AloneRider-pixel/wind-decision-lab/actions/runs/40742031820 ).
 
 ## AI assistance disclosure
 
@@ -31,7 +31,7 @@ docker build -t wind-decision-lab .
 docker run --rm -p 8000:8000 wind-decision-lab
 ```
 
-Multi-stage build: Node builds the React bundle; Python serves it as an unprivileged user. Container build and runtime are verified by the container-verify GitHub Actions workflow (.github/workflows/container-verify.yml): it builds the image, starts the container, checks /api/health, the homepage, /api/analysis including the January 31 to February 1 overnight spill, and /api/export, then runs all sixteen unit tests inside the container image. Latest verified run: https://github.com/AloneRider-pixel/q7m9v2k4/actions/runs/40742031820
+Multi-stage build: Node builds the React bundle; Python serves it as an unprivileged user. Container build and runtime are verified by the container-verify GitHub Actions workflow (.github/workflows/container-verify.yml): it builds the image, starts the container, checks /api/health, the homepage, /api/analysis including the January 31 to February 1 overnight spill, and /api/export, then runs all sixteen unit tests inside the container image. Latest verified run: https://github.com/AloneRider-pixel/wind-decision-lab/actions/runs/40742031820
 
 ## Directory map
 
