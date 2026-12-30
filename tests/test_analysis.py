@@ -19,6 +19,15 @@ class EvaluationTests(unittest.TestCase):
  def test_february_delivery(self):self.assertEqual(evaluate([],[],'2026-01-31')['deliveryDate'],'2026-02-01')
  def test_reject_outside_scope(self):
   with self.assertRaises(ValueError):evaluate([],[],'2026-02-01')
+ def test_cutoff_accepts_unpadded_hour(self):
+  a=self.actuals(); f=self.f('2026-01-01T08:00:00Z',120)
+  self.assertEqual(evaluate(a,[f],'2026-01-01','9:00')['metrics']['mae'],30)
+ def test_cutoff_accepts_seconds(self):
+  a=self.actuals(); f=self.f('2026-01-01T08:00:00Z',120)
+  self.assertEqual(evaluate(a,[f],'2026-01-01','09:00:00')['metrics']['mae'],30)
+ def test_cutoff_rejects_nonsense(self):
+  for bad in ('77:00','09:70','nine','09'):
+   with self.assertRaises(ValueError):evaluate([],[],'2026-01-01',bad)
  def test_zero_actual_valid(self):
   a=self.actuals()
   for row in a:row['generation']=0

@@ -6,8 +6,19 @@ import math
 def parse(s): return datetime.fromisoformat(s.replace('Z', '+00:00'))
 def iso(t): return t.isoformat().replace('+00:00', 'Z')
 
+def _cutoff_clock(cutoff):
+    """Accept 9:00, 09:00 and 09:00:00; reject anything that is not a time of day."""
+    parts = str(cutoff).strip().split(':')
+    if len(parts) not in (2, 3) or not all(p.isdigit() for p in parts):
+        raise ValueError(f'cutoff must be HH:MM or HH:MM:SS, got {cutoff!r}')
+    hour, minute = int(parts[0]), int(parts[1])
+    second = int(parts[2]) if len(parts) == 3 else 0
+    if not (0 <= hour <= 23 and 0 <= minute <= 59 and 0 <= second <= 59):
+        raise ValueError(f'cutoff must be a time of day, got {cutoff!r}')
+    return f'{hour:02d}:{minute:02d}:{second:02d}'
+
 def evaluate(actuals, forecasts, decision_date, cutoff='09:00'):
-    decision = datetime.fromisoformat(f'{decision_date}T{cutoff}:00').replace(tzinfo=timezone.utc)
+    decision = datetime.fromisoformat(f'{decision_date}T{_cutoff_clock(cutoff)}').replace(tzinfo=timezone.utc)
     if not datetime(2026,1,1,tzinfo=timezone.utc) <= decision < datetime(2026,2,1,tzinfo=timezone.utc):
         raise ValueError('Decision date must be in January 2026')
     start = (decision + timedelta(days=1)).replace(hour=0,minute=0,second=0)
